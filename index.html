@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HopeLine - Addiction Support Portal</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4;}
+header,footer{background:#3b5998;color:white;text-align:center;padding:15px;}
+nav{background:#2d4373;overflow:hidden;}
+nav a{float:left;color:white;padding:12px 16px;text-decoration:none;}
+nav a:hover{background:#1d2c4a;}
+section{padding:20px;}
+.box{background:white;padding:20px;margin:20px;border-radius:10px;}
+input,textarea,button{
+ width:100%;padding:10px;margin-top:10px;
+ border-radius:5px;border:1px solid #777;
+}
+button{background:#3b5998;color:white;border:none;cursor:pointer;}
+button:hover{background:#2d4373;}
+#chat p{background:#eee;padding:8px;border-radius:5px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HopeLine - Addiction Awareness & Recovery Portal</h1>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About Addiction</a>
+<a href="#tips">Recovery Tips</a>
+<a href="#quiz">Self Test</a>
+<a href="#counsel">Counseling</a>
+<a href="#chatbot">Chatbot</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="box">
+<h2>Welcome to HopeLine</h2>
+<p>This portal helps users understand addiction, get support, and start recovery.</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="box">
+<h2>About Addiction</h2>
+<p>Addiction is when a person cannot stop a harmful habit even when they want to.</p>
+<ul>
+<li>Alcohol Addiction</li>
+<li>Drug Addiction</li>
+<li>Smoking Addiction</li>
+<li>Gaming Addiction</li>
+<li>Internet Addiction</li>
+</ul>
+</section>
+
+<!-- RECOVERY TIPS -->
+<section id="tips" class="box">
+<h2>Recovery Tips</h2>
+<ul>
+<li>Avoid triggers and negative environments</li>
+<li>Talk to someone you trust</li>
+<li>Follow a daily routine</li>
+<li>Practice meditation/breathing</li>
+<li>Get proper sleep and hydration</li>
+</ul>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="box">
+<h2>Self-Assessment Test</h2>
+
+<p><b>1. Do you feel restless without your habit?</b></p>
+<input type="radio" name="q1"> Yes 
+<input type="radio" name="q1"> No
+
+<p><b>2. Does it affect your studies or health?</b></p>
+<input type="radio" name="q2"> Yes 
+<input type="radio" name="q2"> No
+
+<p><b>3. Do you try to quit but fail?</b></p>
+<input type="radio" name="q3"> Yes 
+<input type="radio" name="q3"> No
+
+<button onclick="alert('If you answered YES, you may need counseling support.')">Submit</button>
+</section>
+
+<!-- COUNSELING -->
+<section id="counsel" class="box">
+<h2>Counseling Request Form</h2>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Describe your problem..."></textarea>
+<button onclick="alert('Your request has been submitted successfully!')">Submit</button>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot" class="box">
+<h2>Chatbot</h2>
+<input id="userMsg" placeholder="Type something...">
+<button onclick="reply()">Send</button>
+<div id="chat"></div>
+</section>
+
+<script>
+function reply(){
+ let msg=document.getElementById("userMsg").value;
+ let chat=document.getElementById("chat");
+ let r="";
+
+ if(msg.includes("help")) r="I’m here for you. Tell me what happened.";
+ else if(msg.includes("stress")) r="Take a deep breath. You're doing okay.";
+ else if(msg.includes("addiction")) r="Addiction is treatable. You can recover.";
+ else r="I understand. Please tell me more.";
+
+ chat.innerHTML+="<p><b>You:</b> "+msg+"</p>";
+ chat.innerHTML+="<p><b>Bot:</b> "+r+"</p>";
+
+ document.getElementById("userMsg").value="";
+}
+</script>
+
+<footer>
+© 2025 HopeLine | Your Safe Space for Recovery
+</footer>
+
+</body>
+</html>
